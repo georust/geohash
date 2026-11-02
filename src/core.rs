@@ -262,6 +262,12 @@ fn encode_iter_wide(c: Coord<f64>) -> Result<impl Iterator<Item = char>, Geohash
 pub fn decode_bbox(hash_str: &str) -> Result<Rect<f64>, GeohashError> {
     let bits = hash_str.len() * 5;
 
+    if hash_str.is_empty() {
+        return Err(GeohashError::InvalidHash(
+            "Hash string must not be empty".to_string(),
+        ));
+    }
+
     #[cfg(not(feature = "wide"))]
     if hash_str.len() >= LEN_RANGE.end {
         return Err(GeohashError::InvalidHash(
