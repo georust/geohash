@@ -370,7 +370,7 @@ fn bbox_int_with_precision_wide(hash: u128, bits: u32) -> Rect<f64> {
 
 #[cfg(feature = "wide")]
 fn decode_range_wide(x: u64, r: f64) -> f64 {
-    let significand = ((x >> 11) & ((1u64 << 52) - 1)) | (1023u64 << 52);
+    let significand = ((x >> 12) & ((1u64 << 52) - 1)) | (1023u64 << 52);
     let p = f64::from_bits(significand);
     2.0 * r * (p - 1.0) - r
 }

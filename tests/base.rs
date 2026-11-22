@@ -135,6 +135,21 @@ fn test_wide_hashes() {
     assert!(decode(&(wide + "0")).is_err());
 }
 
+#[cfg(feature = "wide")]
+#[test]
+fn test_wide_round_trip() {
+    let coordinate = Coord {
+        x: 10.40744,
+        y: 57.64911,
+    };
+    let h = encode(coordinate, 13).unwrap();
+    assert_eq!(h, "u4pruydqqvj8p");
+
+    let (decoded, _, _) = decode(&h).unwrap();
+    compare_within(decoded.x, coordinate.x, 1e-6);
+    compare_within(decoded.y, coordinate.y, 1e-6);
+}
+
 #[test]
 fn test_neighbor() {
     let ns = neighbors("ww8p1r4t8").unwrap();
