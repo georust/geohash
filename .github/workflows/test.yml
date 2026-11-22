@@ -27,5 +27,7 @@ jobs:
           components: clippy,rustfmt
       - run: cargo fmt -- --check
       - run: cargo test
+      - run: cargo test --features wide
       - run: cargo test --no-default-features
-      - run: cargo clippy
+      - run: cargo test --no-default-features --features wide
+      - run: cargo clippy --all-features
